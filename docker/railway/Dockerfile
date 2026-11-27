@@ -14,7 +14,7 @@ FROM php:8.4-cli-bookworm
 WORKDIR /app
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
-        unzip git curl sqlite3 \
+        unzip git curl sqlite3 libsqlite3-dev \
         libzip-dev libpng-dev libjpeg62-turbo-dev libwebp-dev libfreetype6-dev \
         libonig-dev libxml2-dev libpq-dev \
         $PHPIZE_DEPS \
@@ -42,7 +42,6 @@ COPY docker/entrypoint.sh /entrypoint.sh
 RUN chmod +x /entrypoint.sh
 
 ENV CONTAINER_ROLE=app \
-    RUN_MIGRATIONS=true \
     APP_CACHE=true \
     PHP_CLI_SERVER_WORKERS=4
 

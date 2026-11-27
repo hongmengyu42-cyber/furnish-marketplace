@@ -4,7 +4,7 @@ FROM php:8.4-fpm-bookworm AS base
 WORKDIR /app
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
-        unzip git curl sqlite3 \
+        unzip git curl sqlite3 libsqlite3-dev \
         libzip-dev libpng-dev libjpeg62-turbo-dev libwebp-dev libfreetype6-dev \
         libonig-dev libxml2-dev libpq-dev \
         $PHPIZE_DEPS \
