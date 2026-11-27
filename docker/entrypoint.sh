@@ -3,6 +3,10 @@ set -e
 
 ROLE="${CONTAINER_ROLE:-app}"
 
+if [ -z "${APP_URL:-}" ] && [ -n "${RENDER_EXTERNAL_URL:-}" ]; then
+    export APP_URL="${RENDER_EXTERNAL_URL}"
+fi
+
 mkdir -p storage/logs storage/framework/cache storage/framework/sessions storage/framework/views storage/app/public bootstrap/cache
 
 if [ "${DB_CONNECTION:-sqlite}" = "sqlite" ] && [ -n "${DB_DATABASE:-}" ] && [ "${DB_DATABASE}" != ":memory:" ]; then
@@ -14,20 +18,24 @@ if [ ! -L public/storage ] && [ ! -e public/storage ]; then
     php artisan storage:link --no-interaction || true
 fi
 
-if [ "${DB_CONNECTION:-sqlite}" != "sqlite" ] && [ -n "${DB_HOST:-}" ]; then
-    echo "==> Waiting for database (${DB_HOST}:${DB_PORT:-3306})..."
+if [ "${DB_CONNECTION:-sqlite}" != "sqlite" ] && { [ -n "${DB_HOST:-}" ] || [ -n "${DB_URL:-}" ]; }; then
+    echo "==> Waiting for database..."
     ATTEMPTS=0
     until php -r '
         $driver = getenv("DB_CONNECTION") ?: "mysql";
-        $host = getenv("DB_HOST");
-        $port = getenv("DB_PORT") ?: ($driver === "pgsql" ? 5432 : 3306);
+        $url = getenv("DB_URL") ?: "";
+        $parts = $url !== "" ? parse_url($url) : [];
+        $host = getenv("DB_HOST") ?: ($parts["host"] ?? "");
+        $defaultPort = ($driver === "pgsql" || str_starts_with($url, "postgres")) ? 5432 : 3306;
+        $port = getenv("DB_PORT") ?: ($parts["port"] ?? $defaultPort);
+        if ($host === "") { exit(0); }
         $conn = @fsockopen($host, (int) $port, $errno, $errstr, 2);
         if (!$conn) { exit(1); }
         fclose($conn);
     '; do
         ATTEMPTS=$((ATTEMPTS + 1))
         if [ "$ATTEMPTS" -ge 30 ]; then
-            echo "Timed out waiting for database host ${DB_HOST}." >&2
+            echo "Timed out waiting for database connection." >&2
             exit 1
         fi
         sleep 2
@@ -48,6 +56,23 @@ if [ "$SHOULD_MIGRATE" = "true" ]; then
     if [ "${APP_SEED:-false}" = "true" ]; then
         echo "==> Seeding database..."
         php artisan db:seed --force
+    elif [ "${APP_SEED:-false}" = "if_empty" ]; then
+        if php -r '
+            require "vendor/autoload.php";
+            $app = require "bootstrap/app.php";
+            $app->make(Illuminate\Contracts\Console\Kernel::class)->bootstrap();
+            try {
+                $empty = Illuminate\Support\Facades\DB::table("users")->count() === 0
+                    && Illuminate\Support\Facades\DB::table("products")->count() === 0;
+                exit($empty ? 0 : 1);
+            } catch (\Throwable $e) {
+                fwrite(STDERR, $e->getMessage() . PHP_EOL);
+                exit(1);
+            }
+        '; then
+            echo "==> Empty database detected, seeding initial catalog and accounts..."
+            php artisan db:seed --force
+        fi
     fi
 fi
 
