@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Contact eCommerce Bootstrap HTML Template - Furnish')
+@section('title', 'Contact - Furnish')
 @section('body_class', 'font-sans text-gray-800')
 
 @section('content')
@@ -29,29 +29,39 @@
             <h4 class=" mb-4">Get in Touch</h4>
             <p class="text-muted mb-4">Whether you have a question about our products, need assistance, or just want to talk furniture — we’re here for you.</p>
 
+            @php
+              $contactSettings = $storeSettings ?? app(\App\Services\StoreSettingsService::class)->all();
+            @endphp
+
+            @if(($contactSettings['store_address'] ?? '') !== '')
+              <div class=" d-flex align-items-start mb-3">
+                <i class="bi bi-geo-alt-fill me-3 text-secondary" aria-hidden="true"></i>
+                <div>
+                  <h5 class="fw-semibold mb-1 text-uppercase text-xs">Address</h5>
+                  <p class="text-muted mb-0">{{ $contactSettings['store_address'] }}</p>
+                </div>
+              </div>
+            @endif
+
             <div class=" d-flex align-items-start mb-3">
-              <i class="bi bi-geo-alt-fill me-3 text-secondary"></i>
+              <i class="bi bi-envelope-fill me-3 text-secondary" aria-hidden="true"></i>
               <div>
-                <h5 class="fw-semibold mb-1 text-uppercase text-xs">Address</h5>
-                <p class="text-muted mb-0">123 Furniture Street, Mumbai, India</p>
+                <h5 class="fw-semibold mb-1 text-uppercase text-xs">Email</h5>
+                <p class="text-muted mb-0">
+                  <a href="mailto:{{ $contactSettings['store_email'] }}" class="text-reset text-decoration-none">{{ $contactSettings['store_email'] }}</a>
+                </p>
               </div>
             </div>
 
-            <div class=" d-flex align-items-start mb-3">
-              <i class="bi bi-envelope-fill me-3 text-secondary"></i>
-              <div>
-                <h5 class="fw-semibold mb-1 text-uppercase text-xs">Email</h6>
-                <p class="text-muted mb-0 ">support@furnish.com</p>
+            @if(($contactSettings['store_phone'] ?? '') !== '')
+              <div class=" d-flex align-items-start mb-3">
+                <i class="bi bi-telephone-fill me-3 text-secondary" aria-hidden="true"></i>
+                <div>
+                  <h5 class="fw-semibold mb-1 text-uppercase text-xs">Phone</h5>
+                  <p class="text-muted mb-0">{{ $contactSettings['store_phone'] }}</p>
+                </div>
               </div>
-            </div>
-
-            <div class=" d-flex align-items-start mb-3">
-              <i class="bi bi-telephone-fill me-3 text-secondary"></i>
-              <div>
-                <h5 class="fw-semibold mb-1 text-uppercase text-xs">Phone</h6>
-                <p class="text-muted mb-0 ">+91 98765 43210</p>
-              </div>
-            </div>
+            @endif
           </div>
 
           <!-- Contact Form -->
@@ -59,23 +69,33 @@
             <div class="card ">
               <div class="card-body p-lg-5">
                 <h4 class=" mb-4">Send a Message</h4>
-                <form>
+                @if($errors->any())
+                  <div class="alert alert-danger">
+                    <ul class="mb-0">
+                      @foreach($errors->all() as $error)
+                        <li>{{ $error }}</li>
+                      @endforeach
+                    </ul>
+                  </div>
+                @endif
+                <form method="POST" action="{{ route('contact.store') }}">
+                  @csrf
                   <div class="row g-3">
                     <div class="col-md-6">
-                      <label class="form-label">Full Name</label>
-                      <input type="text" class="form-control" placeholder="Your name" required />
+                      <label for="contact-name" class="form-label">Full Name</label>
+                      <input type="text" id="contact-name" name="name" value="{{ old('name', auth()->user()?->name) }}" class="form-control" placeholder="Your name" required />
                     </div>
                     <div class="col-md-6">
-                      <label class="form-label">Email</label>
-                      <input type="email" class="form-control" placeholder="you@example.com" required />
+                      <label for="contact-email" class="form-label">Email</label>
+                      <input type="email" id="contact-email" name="email" value="{{ old('email', auth()->user()?->email) }}" class="form-control" placeholder="you@example.com" required />
                     </div>
                     <div class="col-12">
-                      <label class="form-label">Subject</label>
-                      <input type="text" class="form-control" placeholder="Subject" />
+                      <label for="contact-subject" class="form-label">Subject</label>
+                      <input type="text" id="contact-subject" name="subject" value="{{ old('subject') }}" class="form-control" placeholder="Subject" />
                     </div>
                     <div class="col-12">
-                      <label class="form-label">Message</label>
-                      <textarea class="form-control" rows="5" placeholder="Write your message here..."></textarea>
+                      <label for="contact-message" class="form-label">Message</label>
+                      <textarea id="contact-message" name="message" class="form-control" rows="5" placeholder="Write your message here..." required>{{ old('message') }}</textarea>
                     </div>
                     <div class="col-12 text-end">
                       <button type="submit" class="btn btn-dark px-4">Send Message</button>
@@ -87,20 +107,45 @@
           </div>
         </div>
 
-        <!-- Map -->
-        <div class="row mt-5">
-          <div class="col-12">
-            <div class="map-container shadow-sm">
-              <iframe
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3769.562818737127!2d72.87765531490345!3d19.119677355555584!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7c8f92a2b3a2d%3A0x1a7e7d9b8b94d17a!2sMumbai%2C%20Maharashtra!5e0!3m2!1sen!2sin!4v1676474830123!5m2!1sen!2sin"
-                width="100%"
-                height="350"
-                style="border:0;"
-                allowfullscreen=""
-                loading="lazy"
-              ></iframe>
+        <!-- Partner Showrooms Directory Preview -->
+        <div class="mt-5 pt-4 border-top">
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+            <div>
+              <h2 class="h4 mb-1">Partner Showrooms &amp; Pickup Studios</h2>
+              <p class="text-muted small mb-0">Looking for a local showroom or pickup location? Explore verified partner studios across cities.</p>
             </div>
+            <a href="{{ route('shops.index') }}" class="btn btn-outline-dark btn-sm rounded-2">All Showrooms &amp; Map &rarr;</a>
           </div>
+
+          @if(isset($partnerShowrooms) && $partnerShowrooms->isNotEmpty())
+            <div class="row g-3">
+              @foreach($partnerShowrooms as $showroom)
+                <div class="col-md-4">
+                  <div class="card h-100 rounded-3">
+                    <div class="card-body p-4 d-flex flex-column justify-content-between gap-2">
+                      <div>
+                        <div class="d-flex justify-content-between align-items-center gap-2 mb-1">
+                          <span class="fw-semibold">{{ $showroom->name }}</span>
+                          <span class="badge bg-body-secondary text-body border">{{ $showroom->city }}</span>
+                        </div>
+                        <p class="text-muted small mb-2">{{ $showroom->formattedAddress() }}</p>
+                      </div>
+                      <div class="d-flex flex-wrap gap-2 pt-2 border-top">
+                        <a href="{{ route('shops.show', $showroom) }}" class="btn btn-outline-primary btn-sm rounded-2">Visit Shop</a>
+                        <a href="{{ $showroom->directionsUrl() }}" target="_blank" rel="noopener noreferrer" class="btn btn-outline-secondary btn-sm rounded-2">Directions</a>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              @endforeach
+            </div>
+          @else
+            <div class="card rounded-3">
+              <div class="card-body p-4 text-center">
+                <p class="text-muted mb-0">Explore verified partner studios in the <a href="{{ route('shops.index') }}">Showrooms Directory</a>.</p>
+              </div>
+            </div>
+          @endif
         </div>
       </div>
     </section>

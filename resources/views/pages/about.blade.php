@@ -1,141 +1,141 @@
 @extends('layouts.app')
 
-@section('title', 'About eCommerce Bootstrap HTML Template - Furnish')
+@section('title', 'About Us - Furnish')
 @section('body_class', 'font-sans text-gray-800')
 
 @section('content')
 <main>
-
-    <!-- Hero Section -->
-    <section class="py-lg-8 py-5 text-center">
-      <div class="container">
-        <div class="row justify-content-center">
-            <div class="col-lg-6">
-        <h1 class="display-5 mb-3">About Our Store</h1>
-        <p class="text-muted  lead">
-          Discover the story behind Furnish — where design meets comfort. We craft modern furniture that elevates your home experience.
-        </p>
-        </div>
+  <section class="py-lg-8 py-5 text-center border-bottom">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-lg-7">
+          <span class="text-uppercase text-muted small fw-semibold d-block mb-2" style="letter-spacing: 0.1em;">Our Story</span>
+          <h1 class="display-5 mb-3">{{ $aboutSettings['about_hero_title'] ?? 'About Furnish' }}</h1>
+          <p class="text-muted lead mb-4">
+            {{ $aboutSettings['about_hero_subtitle'] ?? 'Discover the ateliers behind Furnish — connecting independent furniture makers and showrooms directly with thoughtful spaces.' }}
+          </p>
+          <div class="d-flex flex-wrap justify-content-center gap-2">
+            <a href="{{ route('shops.index') }}" class="btn btn-primary rounded-2">Explore Partner Showrooms</a>
+            <a href="{{ route('products.index') }}" class="btn btn-outline-secondary rounded-2">Browse Catalog</a>
+          </div>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- Mission Section -->
-    <section class="py-lg-8 py-5">
-      <div class="container">
-        <div class="row align-items-center g-5 mx-lg-8">
-          <div class="col-md-6">
-            <img src="{{ asset('assets/images/about.jpg') }}" alt="Living room" class="img-fluid ">
-          </div>
-          <div class="col-md-6">
-            <div class="ms-lg-8">
-            <h2 class=" mb-3">Our Mission</h2>
+  <section class="py-lg-6 py-4 bg-body-tertiary border-bottom">
+    <div class="container">
+      <div class="row g-3 text-center">
+        <div class="col-6 col-md-3">
+          <div class="fs-3 fw-bold">{{ $verifiedShopsCount }}</div>
+          <div class="small text-muted text-uppercase">Verified Showrooms</div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="fs-3 fw-bold">{{ $cityCount }}</div>
+          <div class="small text-muted text-uppercase">Partner Cities</div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="fs-3 fw-bold">{{ $productCount }}</div>
+          <div class="small text-muted text-uppercase">Curated Pieces</div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="fs-3 fw-bold">{{ $collectionsCount }}</div>
+          <div class="small text-muted text-uppercase">Collections</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-lg-8 py-5">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-md-6">
+          <img src="{{ asset('assets/images/about.jpg') }}" alt="Furnish handcrafted living room showroom" class="img-fluid rounded-3">
+        </div>
+        <div class="col-md-6">
+          <div class="ps-lg-5">
+            <h2 class="mb-3">{{ $aboutSettings['about_mission_heading'] ?? 'Built to Live With' }}</h2>
             <p class="text-muted">
-              At Furnish, our mission is to bring timeless style and comfort to every home. We combine craftsmanship, innovation, and sustainability to create furniture that lasts for generations.
+              {{ $aboutSettings['about_mission_body_1'] ?? 'At Furnish, our mission is to bring enduring timber craft, honest upholstery, and calm proportions into everyday homes and studios.' }}
             </p>
-            <p class="text-muted">
-              From sourcing eco-friendly materials to perfecting every curve and detail, we are dedicated to creating pieces that bring harmony and functionality to your living space.
+            <p class="text-muted mb-0">
+              {{ $aboutSettings['about_mission_body_2'] ?? 'Every partner workshop selects kiln-dried hardwoods, natural linen, and low-VOC finishes designed for decades of daily use.' }}
             </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-lg-8 py-5 bg-body-tertiary">
+    <div class="container text-center">
+      <h2 class="mb-5">Our Craft Standards</h2>
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="card rounded-3 h-100 p-4">
+            <div class="card-body">
+              <div class="small text-uppercase text-muted fw-semibold mb-2" style="letter-spacing: 0.08em;">01 &middot; Materials</div>
+              <h3 class="h5">Responsible Timber</h3>
+              <p class="text-muted mb-0">Partner ateliers source sustainably harvested oak, walnut, and teak paired with durable woven textiles.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card rounded-3 h-100 p-4">
+            <div class="card-body">
+              <div class="small text-uppercase text-muted fw-semibold mb-2" style="letter-spacing: 0.08em;">02 &middot; Joinery</div>
+              <h3 class="h5">Built for Longevity</h3>
+              <p class="text-muted mb-0">Every frame is inspected for structural stability, reinforced joinery, and repairable upholstery finishes.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card rounded-3 h-100 p-4">
+            <div class="card-body">
+              <div class="small text-uppercase text-muted fw-semibold mb-2" style="letter-spacing: 0.08em;">03 &middot; Fulfillment</div>
+              <h3 class="h5">Local Atelier Network</h3>
+              <p class="text-muted mb-0">Verified city showrooms let customers inspect pieces in person, choose local pickup, or order direct delivery.</p>
             </div>
           </div>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- Values Section -->
-    <section class="py-lg-9 py-5 bg-light">
-      <div class="container text-center">
-        <h2 class="mb-5 ">Our Core Values</h2>
-        <div class="row g-4">
-          <div class="col-md-4">
-            <div class="card rounded-0 border-0 shadow-sm h-100 p-4">
-              <div class="card-body">
-               <div class="mb-5">
-                <svg xmlns="http://www.w3.org/2000/svg" width="42" height="42" fill="currentColor" class="bi bi-tree" viewBox="0 0 16 16">
-  <path d="M8.416.223a.5.5 0 0 0-.832 0l-3 4.5A.5.5 0 0 0 5 5.5h.098L3.076 8.735A.5.5 0 0 0 3.5 9.5h.191l-1.638 3.276a.5.5 0 0 0 .447.724H7V16h2v-2.5h4.5a.5.5 0 0 0 .447-.724L12.31 9.5h.191a.5.5 0 0 0 .424-.765L10.902 5.5H11a.5.5 0 0 0 .416-.777zM6.437 4.758A.5.5 0 0 0 6 4.5h-.066L8 1.401 10.066 4.5H10a.5.5 0 0 0-.424.765L11.598 8.5H11.5a.5.5 0 0 0-.447.724L12.69 12.5H3.309l1.638-3.276A.5.5 0 0 0 4.5 8.5h-.098l2.022-3.235a.5.5 0 0 0 .013-.507"/>
-</svg>
-               </div>
-                <h3 class="h5">Sustainability</h3>
-                <p class="text-muted">We use responsibly sourced materials to ensure our furniture supports a greener planet.</p>
-              </div>
-            </div>
+  <section class="py-lg-8 py-5">
+    <div class="container text-center">
+      <h2 class="mb-5">Studio &amp; Curation Team</h2>
+      <div class="row g-4">
+        <div class="col-6 col-md-3">
+          <div class="mx-md-4 mb-3">
+            <img src="{{ asset('assets/images/avatar-1.jpg') }}" class="rounded-circle img-fluid" alt="Ananya Rao, Head of Craft and Sourcing">
           </div>
-          <div class="col-md-4">
-            <div class="card rounded-0 border-0 shadow-sm h-100 p-4">
-              <div class="card-body">
-               <div class="mb-5">
-                <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" fill="currentColor" class="bi bi-award" viewBox="0 0 16 16">
-  <path d="M9.669.864 8 0 6.331.864l-1.858.282-.842 1.68-1.337 1.32L2.6 6l-.306 1.854 1.337 1.32.842 1.68 1.858.282L8 12l1.669-.864 1.858-.282.842-1.68 1.337-1.32L13.4 6l.306-1.854-1.337-1.32-.842-1.68zm1.196 1.193.684 1.365 1.086 1.072L12.387 6l.248 1.506-1.086 1.072-.684 1.365-1.51.229L8 10.874l-1.355-.702-1.51-.229-.684-1.365-1.086-1.072L3.614 6l-.25-1.506 1.087-1.072.684-1.365 1.51-.229L8 1.126l1.356.702z"/>
-  <path d="M4 11.794V16l4-1 4 1v-4.206l-2.018.306L8 13.126 6.018 12.1z"/>
-</svg>
-               </div>
-                <h3 class="h5">Quality</h3>
-                <p class="text-muted">Every piece undergoes rigorous testing to guarantee durability and comfort.</p>
-              </div>
-            </div>
+          <h3 class="h5 mb-1">Ananya Rao</h3>
+          <p class="text-muted small mb-0">Head of Craft &amp; Sourcing</p>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="mx-md-4 mb-3">
+            <img src="{{ asset('assets/images/avatar-2.jpg') }}" class="rounded-circle img-fluid" alt="Arjun Menon, Lead Product Designer">
           </div>
-          <div class="col-md-4">
-            <div class="card rounded-0 border-0 shadow-sm h-100 p-4">
-              <div class="card-body">
-                <div class="mb-5">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" fill="currentColor" class="bi bi-pen" viewBox="0 0 16 16">
-  <path d="m13.498.795.149-.149a1.207 1.207 0 1 1 1.707 1.708l-.149.148a1.5 1.5 0 0 1-.059 2.059L4.854 14.854a.5.5 0 0 1-.233.131l-4 1a.5.5 0 0 1-.606-.606l1-4a.5.5 0 0 1 .131-.232l9.642-9.642a.5.5 0 0 0-.642.056L6.854 4.854a.5.5 0 1 1-.708-.708L9.44.854A1.5 1.5 0 0 1 11.5.796a1.5 1.5 0 0 1 1.998-.001m-.644.766a.5.5 0 0 0-.707 0L1.95 11.756l-.764 3.057 3.057-.764L14.44 3.854a.5.5 0 0 0 0-.708z"/>
-</svg>
-                </div>
-                <h3 class="h5">Design</h3>
-                <p class="text-muted">Our designs blend modern aesthetics with functional elegance for every home.</p>
-              </div>
-            </div>
+          <h3 class="h5 mb-1">Arjun Menon</h3>
+          <p class="text-muted small mb-0">Lead Product Designer</p>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="mx-md-4 mb-3">
+            <img src="{{ asset('assets/images/avatar-3.jpg') }}" class="rounded-circle img-fluid" alt="Meera Kapoor, Partner Showroom Lead">
           </div>
+          <h3 class="h5 mb-1">Meera Kapoor</h3>
+          <p class="text-muted small mb-0">Partner Showroom Lead</p>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="mx-md-4 mb-3">
+            <img src="{{ asset('assets/images/avatar-4.jpg') }}" class="rounded-circle img-fluid" alt="Kabir Malhotra, Operations Lead">
+          </div>
+          <h3 class="h5 mb-1">Kabir Malhotra</h3>
+          <p class="text-muted small mb-0">Operations &amp; Logistics Lead</p>
         </div>
       </div>
-    </section>
-
-    <!-- Team Section -->
-    <section class="py-lg-8 py-5">
-      <div class="container text-center">
-        <h2 class="mb-8">Meet Our Team</h2>
-        <div class="row g-4">
-          <div class="col-6 col-md-3">
-            <div class="mx-md-8">
-            <img src="{{ asset('assets/images/avatar-1.jpg') }}" class="rounded-circle img-fluid mb-3" alt="Team member">
-            </div>
-            <div class="lh-1">
-            <h3 class=" mb-1 h5">Anna Smith</h3>
-            <p class="text-muted small mb-0">Creative Director</p>
-            </div>
-          </div>
-          <div class="col-6 col-md-3">
-             <div class="mx-md-8">
-            <img src="{{ asset('assets/images/avatar-2.jpg') }}" class="rounded-circle img-fluid mb-3" alt="Team member">
-            </div>
-            <div class="lh-1">
-            <h3 class=" mb-1 h5">
-          Michael Brown</h3>
-            <p class="text-muted small mb-0">Product Designer</p>
-            </div>
-          </div>
-          <div class="col-6 col-md-3">
-             <div class="mx-md-8">
-            <img src="{{ asset('assets/images/avatar-3.jpg') }}" class="rounded-circle img-fluid mb-3" alt="Team member">
-            </div>
-            <div class="lh-1">
-            <h3 class=" mb-1 h5">Sarah Johnson</h3>
-            <p class="text-muted small mb-0">Marketing Head</p>
-            </div>
-          </div>
-          <div class="col-6 col-md-3">
-            <div class="mx-md-8">
-            <img src="{{ asset('assets/images/avatar-4.jpg') }}" class="rounded-circle img-fluid mb-3" alt="Team member">
-            </div>
-            <div class="lh-1">
-            <h3 class=" mb-1 h5">David Lee</h3>
-            <p class="text-muted small mb-0">Operations Lead</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
+    </div>
+  </section>
 </main>
 @endsection

@@ -15,11 +15,32 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
+        $accounts = [
+            ['email' => 'admin@example.com', 'name' => 'Admin User', 'role' => User::ROLE_ADMIN],
+            ['email' => 'owner@example.com', 'name' => 'Shop Owner', 'role' => User::ROLE_SHOP_OWNER],
+            ['email' => 'test@example.com', 'name' => 'Test User', 'role' => User::ROLE_CUSTOMER],
+        ];
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
+        foreach ($accounts as $account) {
+            $user = User::updateOrCreate(
+                ['email' => $account['email']],
+                [
+                    'name' => $account['name'],
+                    'password' => 'password',
+                    'role' => $account['role'],
+                ]
+            );
+
+            if ($user->email_verified_at === null) {
+                $user->forceFill(['email_verified_at' => now()])->save();
+            }
+        }
+
+        $this->call([
+            CategorySeeder::class,
+            ProductSeeder::class,
+            ShopSeeder::class,
+            CouponSeeder::class,
         ]);
     }
 }

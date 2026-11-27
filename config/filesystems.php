@@ -15,6 +15,10 @@ return [
 
     'default' => env('FILESYSTEM_DISK', 'local'),
 
+    'media_disk' => env('MEDIA_DISK', 'public'),
+    'media_max_width' => (int) env('MEDIA_MAX_WIDTH', 1400),
+    'media_quality' => (int) env('MEDIA_QUALITY', 82),
+
     /*
     |--------------------------------------------------------------------------
     | Filesystem Disks
