@@ -30,7 +30,14 @@ class CartAndCheckoutTest extends TestCase
             ->assertSee('$140.00');
 
         $this->patch(route('cart.update', $chair), ['quantity' => 3])->assertRedirect(route('cart.index'));
-        $this->delete(route('cart.remove', $lamp))->assertRedirect(route('cart.index'));
+        $this->delete(route('cart.remove', $lamp))
+            ->assertRedirect(route('cart.index'))
+            ->assertSessionHas('success', 'Floor Lamp removed from cart.');
+
+        // Consume one-time flash alert, then verify Floor Lamp is gone from the cart table
+        $this->get(route('cart.index'))
+            ->assertOk()
+            ->assertSee('$150.00');
 
         $this->get(route('cart.index'))
             ->assertOk()
