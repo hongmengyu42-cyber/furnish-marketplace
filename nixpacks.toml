@@ -1,10 +1,10 @@
 [phases.setup]
-nixPkgs = ["php83", "php83Extensions.pdo", "php83Extensions.pdo_mysql", "php83Extensions.mbstring", "php83Extensions.xml", "php83Extensions.curl", "php83Extensions.zip", "php83Extensions.gd", "php83Extensions.redis", "php83Extensions.tokenizer", "php83Extensions.fileinfo", "php83Extensions.ctype", "php83Extensions.bcmath", "php83Extensions.intl", "nodejs_22", "npm"]
+nixPkgs = ["php84", "php84Extensions.pdo", "php84Extensions.pdo_mysql", "php84Extensions.mbstring", "php84Extensions.xml", "php84Extensions.curl", "php84Extensions.zip", "php84Extensions.gd", "php84Extensions.redis", "php84Extensions.tokenizer", "php84Extensions.fileinfo", "php84Extensions.ctype", "php84Extensions.bcmath", "php84Extensions.intl", "nodejs_22", "npm"]
 
 [phases.install]
 cmds = [
   "composer install --no-dev --optimize-autoloader --no-interaction",
-  "npm ci"
+  "npm ci --ignore-scripts"
 ]
 
 [phases.build]
