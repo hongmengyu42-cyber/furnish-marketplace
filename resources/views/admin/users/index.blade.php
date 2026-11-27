@@ -99,7 +99,7 @@
                           <input type="hidden" name="search" value="{{ $search }}">
                         @endif
                         @if($roleFilter !== '')
-                          <input type="hidden" name="role" value="{{ $roleFilter }}">
+                          <input type="hidden" name="filter_role" value="{{ $roleFilter }}">
                         @endif
                         <select name="role" class="form-select form-select-sm" style="width: auto;" aria-label="Role for {{ $account->name }}">
                           @foreach(\App\Models\User::ROLES as $roleOption)

@@ -72,8 +72,13 @@ class UserManagementController extends Controller
 
         $user->update(['role' => $newRole]);
 
+        $redirectQuery = array_filter([
+            'search' => $request->input('search'),
+            'role' => $request->input('filter_role'),
+        ], static fn ($value): bool => filled($value));
+
         return redirect()
-            ->route('admin.users.index', $request->only(['search', 'role']))
+            ->route('admin.users.index', $redirectQuery)
             ->with('success', "Updated {$user->name}'s role to {$user->roleLabel()}.");
     }
 }
