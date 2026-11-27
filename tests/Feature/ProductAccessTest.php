@@ -103,6 +103,7 @@ class ProductAccessTest extends TestCase
             'name' => 'Velvet Accent Sofa',
             'description' => 'Plush velvet seating for modern living spaces.',
             'price' => 499.50,
+            'stock' => 5,
             'image_file' => $firstImage,
         ]);
 
@@ -118,6 +119,7 @@ class ProductAccessTest extends TestCase
             'name' => 'Velvet Accent Sofa Pro',
             'description' => 'Updated description.',
             'price' => 549.00,
+            'stock' => 8,
             'image_url' => $product->image_url,
             'image_file' => $secondImage,
         ]);

@@ -6,6 +6,7 @@ use App\Models\ContactMessage;
 use App\Models\Coupon;
 use App\Models\Product;
 use App\Models\Review;
+use App\Models\Shop;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -64,9 +65,11 @@ class PortalSeparationTest extends TestCase
     public function test_shop_owner_has_isolated_shop_studio_and_is_blocked_from_admin_governance(): void
     {
         $owner = User::factory()->shopOwner()->create();
+        $shop = Shop::factory()->create(['user_id' => $owner->id]);
         $customer = User::factory()->create();
-        $product = Product::factory()->create(['name' => 'Minimal Oak Bench']);
-        $trashed = Product::factory()->create(['name' => 'Deleted Stool']);
+        $product = Product::factory()->create(['shop_id' => $shop->id, 'name' => 'Minimal Oak Bench']);
+        $foreignProduct = Product::factory()->create(['name' => 'Warehouse Direct Chair']);
+        $trashed = Product::factory()->create(['shop_id' => $shop->id, 'name' => 'Deleted Stool']);
         $trashed->delete();
         $message = ContactMessage::create([
             'name' => 'Visitor',
@@ -92,6 +95,7 @@ class PortalSeparationTest extends TestCase
         $this->actingAs($owner)->get(route('shop.products.index'))
             ->assertOk()
             ->assertSee('Minimal Oak Bench')
+            ->assertDontSee('Warehouse Direct Chair')
             ->assertSee('workspace-theme-shop');
 
         $this->actingAs($owner)->get(route('shop.categories.index'))

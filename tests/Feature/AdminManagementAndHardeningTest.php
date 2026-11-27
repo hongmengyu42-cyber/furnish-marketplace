@@ -98,7 +98,8 @@ class AdminManagementAndHardeningTest extends TestCase
 
     public function test_admin_customer_directory_shows_order_counts_and_lifetime_spend(): void
     {
-        $admin = User::factory()->admin()->create(['name' => 'Store Admin', 'email' => 'boss-hidden@example.com']);
+        $admin = User::factory()->admin()->create(['name' => 'Store Admin', 'email' => 'store-admin@example.com']);
+        User::factory()->admin()->create(['name' => 'Hidden Admin', 'email' => 'boss-hidden@example.com']);
         $alice = User::factory()->create(['name' => 'Alice Buyer', 'email' => 'alice@example.com']);
         $bob = User::factory()->create(['name' => 'Bob Browser', 'email' => 'bob@example.com']);
 

@@ -37,6 +37,11 @@ class MultiShopLocationTest extends TestCase
             'name' => 'Koki Wood Low Bench',
         ]);
 
+        // Owner can preview their own unverified shop, while public guests cannot discover it
+        $this->actingAs($owner)->get(route('shops.show', $shop))->assertOk();
+        $this->post('/logout');
+        $this->assertGuest();
+
         // Hidden on public showroom directory, individual page, and catalog filter while unverified
         $this->get(route('shops.index'))->assertOk()->assertDontSee('Siem Reap Joinery Studio');
         $this->get(route('shops.show', $shop))->assertNotFound();
