@@ -5,22 +5,22 @@
     <div class="mx-auto d-lg-block d-none">
       <ul class="navbar-nav me-auto mb-2 mb-lg-0">
         <li class="nav-item">
-          <a class="nav-link {{ request()->routeIs('home') ? 'active' : '' }}" @if(request()->routeIs('home')) aria-current="page" @endif href="{{ route('home') }}">Home</a>
+          <a class="nav-link {{ request()->routeIs('home') ? 'active' : '' }}"@if(request()->routeIs('home')) aria-current="page"@endif href="{{ route('home') }}">Home</a>
         </li>
         <li class="nav-item">
-          <a class="nav-link {{ request()->routeIs('products.*') ? 'active' : '' }}" @if(request()->routeIs('products.*')) aria-current="page" @endif href="{{ route('products.index') }}">Products</a>
+          <a class="nav-link {{ request()->routeIs('products.*') ? 'active' : '' }}"@if(request()->routeIs('products.*')) aria-current="page"@endif href="{{ route('products.index') }}">Products</a>
         </li>
         <li class="nav-item">
-          <a class="nav-link {{ request()->routeIs('shops.*') ? 'active' : '' }}" @if(request()->routeIs('shops.*')) aria-current="page" @endif href="{{ route('shops.index') }}">Showrooms</a>
+          <a class="nav-link {{ request()->routeIs('shops.*') ? 'active' : '' }}"@if(request()->routeIs('shops.*')) aria-current="page"@endif href="{{ route('shops.index') }}">Showrooms</a>
         </li>
         <li class="nav-item">
-          <a class="nav-link {{ request()->routeIs('about') ? 'active' : '' }}" @if(request()->routeIs('about')) aria-current="page" @endif href="{{ route('about') }}">About us</a>
+          <a class="nav-link {{ request()->routeIs('about') ? 'active' : '' }}"@if(request()->routeIs('about')) aria-current="page"@endif href="{{ route('about') }}">About us</a>
         </li>
         <li class="nav-item">
-          <a class="nav-link {{ request()->routeIs('testimonials') ? 'active' : '' }}" @if(request()->routeIs('testimonials')) aria-current="page" @endif href="{{ route('testimonials') }}">Testimonials</a>
+          <a class="nav-link {{ request()->routeIs('testimonials') ? 'active' : '' }}"@if(request()->routeIs('testimonials')) aria-current="page"@endif href="{{ route('testimonials') }}">Testimonials</a>
         </li>
         <li class="nav-item">
-          <a class="nav-link {{ request()->routeIs('contact') ? 'active' : '' }}" @if(request()->routeIs('contact')) aria-current="page" @endif href="{{ route('contact') }}">Contact</a>
+          <a class="nav-link {{ request()->routeIs('contact') ? 'active' : '' }}"@if(request()->routeIs('contact')) aria-current="page"@endif href="{{ route('contact') }}">Contact</a>
         </li>
       </ul>
     </div>
