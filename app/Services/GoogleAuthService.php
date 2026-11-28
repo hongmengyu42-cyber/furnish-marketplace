@@ -112,6 +112,10 @@ class GoogleAuthService
             $user = User::where('google_id', $googleProfile['google_id'])->first();
 
             if ($user) {
+                if ($user->isSuspended()) {
+                    throw new RuntimeException('Your account has been suspended. Please contact support.');
+                }
+
                 $user->forceFill([
                     'avatar_url' => $googleProfile['avatar_url'] ?? $user->avatar_url,
                     'email_verified_at' => $user->email_verified_at ?? now(),
@@ -123,6 +127,10 @@ class GoogleAuthService
             $existingByEmail = User::whereRaw('LOWER(email) = ?', [$googleProfile['email']])->first();
 
             if ($existingByEmail) {
+                if ($existingByEmail->isSuspended()) {
+                    throw new RuntimeException('Your account has been suspended. Please contact support.');
+                }
+
                 if ($existingByEmail->google_id !== null && $existingByEmail->google_id !== $googleProfile['google_id']) {
                     throw new RuntimeException('This email address is already linked to another Google account.');
                 }

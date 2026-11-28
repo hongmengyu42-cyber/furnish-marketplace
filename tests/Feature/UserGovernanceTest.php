@@ -98,6 +98,7 @@ class UserGovernanceTest extends TestCase
             ->assertRedirect(route('login'))
             ->assertSessionHas('error');
         $this->assertGuest();
+        $this->assertNull($customer->fresh()->google_id);
 
         // Reactivate user and restore login ability
         $this->actingAs($admin)
@@ -106,6 +107,9 @@ class UserGovernanceTest extends TestCase
             ->assertSessionHas('success');
 
         $this->assertFalse($customer->fresh()->isSuspended());
+
+        $this->post('/logout');
+        $this->assertGuest();
 
         $this->post('/login', [
             'email' => 'shopper@example.com',
