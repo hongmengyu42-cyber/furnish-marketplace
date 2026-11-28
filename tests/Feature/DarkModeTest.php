@@ -38,4 +38,14 @@ class DarkModeTest extends TestCase
             ->assertSee('value="light"', false)
             ->assertSee('value="dark"', false);
     }
+
+    public function test_mobile_navbar_moves_guest_auth_links_to_drawer_on_xs_and_sets_aria_current(): void
+    {
+        $this->get(route('products.index'))
+            ->assertOk()
+            ->assertSee('d-none d-sm-inline-flex', false)
+            ->assertSee('d-sm-none', false)
+            ->assertSee('aria-current="page" href="'.route('products.index').'"', false)
+            ->assertDontSee('aria-current="page" href="'.route('home').'"', false);
+    }
 }
