@@ -45,6 +45,14 @@ class AuthController extends Controller
             ])->onlyInput('email');
         }
 
+        if ($request->user()?->isSuspended()) {
+            Auth::logout();
+
+            return back()->withErrors([
+                'email' => 'Your account has been suspended. Please contact support.',
+            ])->onlyInput('email');
+        }
+
         $request->session()->regenerate();
 
         $redirectRoute = 'home';

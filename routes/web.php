@@ -149,6 +149,8 @@ Route::middleware('auth')->group(function () {
 
         Route::get('/users', [UserManagementController::class, 'index'])->name('users.index');
         Route::patch('/users/{user}/role', [UserManagementController::class, 'updateRole'])->name('users.update-role');
+        Route::patch('/users/{user}/toggle-active', [UserManagementController::class, 'toggleActive'])->name('users.toggle-active');
+        Route::delete('/users/{user}', [UserManagementController::class, 'destroy'])->name('users.destroy');
 
         Route::get('/shops', [AdminShopManagementController::class, 'index'])->name('shops.index');
         Route::patch('/shops/{shop}/verify', [AdminShopManagementController::class, 'verify'])->name('shops.verify');

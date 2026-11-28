@@ -71,6 +71,12 @@ class GoogleAuthController extends Controller
             return redirect()->route('login')->with('error', $message);
         }
 
+        if ($user->isSuspended()) {
+            return redirect()
+                ->route('login')
+                ->with('error', 'Your account has been suspended. Please contact support.');
+        }
+
         Auth::login($user, remember: true);
         $request->session()->regenerate();
         $this->cart->mergeSessionCartToUser($user);

@@ -108,6 +108,47 @@ class User extends Authenticatable implements MustVerifyEmail
         return ! empty($this->password);
     }
 
+    /**
+     * Determine whether the account is currently suspended by an administrator.
+     */
+    public function isSuspended(): bool
+    {
+        return ! ($this->is_active ?? true);
+    }
+
+    /**
+     * Return a human-readable blocker when deleting the user would break marketplace records.
+     */
+    public function deletionBlockerReason(): ?string
+    {
+        $blockers = [
+            'Cannot delete an account with order history. Suspend it instead.' => fn (): bool => $this->orders()->exists(),
+            'Cannot delete an account that owns a partner shop. Suspend it instead.' => fn (): bool => $this->shop()->exists(),
+            'Cannot delete an account with product reviews. Suspend it instead.' => fn (): bool => $this->reviews()->exists(),
+            'Cannot delete an account with merchant application history. Suspend it instead.' => fn (): bool => $this->merchantApplications()->exists()
+                || MerchantApplication::where('reviewed_by', $this->id)->exists(),
+            'Cannot delete an account with return request history. Suspend it instead.' => fn (): bool => $this->returnRequests()->exists()
+                || ReturnRequest::where('resolved_by', $this->id)->exists(),
+            'Cannot delete an account referenced in payout audit logs. Suspend it instead.' => fn (): bool => ShopPayout::where('paid_by', $this->id)->exists(),
+        ];
+
+        foreach ($blockers as $message => $check) {
+            if ($check()) {
+                return $message;
+            }
+        }
+
+        return null;
+    }
+
+    /**
+     * Determine whether the account has zero marketplace history and may be permanently deleted.
+     */
+    public function canBeDeleted(): bool
+    {
+        return $this->deletionBlockerReason() === null;
+    }
+
     public function shop(): HasOne
     {
         return $this->hasOne(Shop::class);
@@ -157,6 +198,8 @@ class User extends Authenticatable implements MustVerifyEmail
     {
         return [
             'email_verified_at' => 'datetime',
+            'is_active' => 'boolean',
+            'suspended_at' => 'datetime',
             'password' => 'hashed',
         ];
     }
